@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPrep — Tu Taller de Preparación</title>
+
+  <!--FAVICON con logo creado con svg-->
+  <link rel="icon" type="image/svg+xml" href="contenido/logos/logo.svg">
+  <!-- ===================================================
+       FUENTES EXTERNAS (Google Fonts)
+       - "Bebas Neue": fuente de display, impacta y es racing
+       - "Space Mono": monoespaciada, da sensación técnica
+       - "Rajdhani": moderna y deportiva para textos normales
+  =================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <!-- ===================================================
+       ICONOS (Font Awesome CDN)
+       Usamos iconos para los botones, menú, etc.
+  =================================================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/style1.css" />
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================
+       CURSOR PERSONALIZADO
+       Un cursor custom que sigue al ratón con efecto trailing
+  =================================================== -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================
+       BARRA DE NAVEGACIÓN PRINCIPAL
+       - Logo a la izquierda
+       - Menú en el centro
+       - Botón login a la derecha
+       - Se vuelve opaca al hacer scroll
+  =================================================== -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <!-- El logo es texto, puedes cambiarlo por una imagen -->
+      <span class="logo-bracket">[</span>AUTO<span class="logo-accent">PREP</span><span class="logo-bracket">]</span>
+    </div>
+
+    <!-- Menú hamburguesa para móvil -->
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <!-- Cada enlace navega a una sección de la página -->
+      <li><a href="#inicio" class="nav-link">Inicio</a></li>
+      <li><a href="#buscar" class="nav-link">Buscar Vehículo</a></li>
+      <li><a href="#marcas" class="nav-link">Marcas</a></li>
+      <li><a href="#servicios" class="nav-link">Servicios</a></li>
+      <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- Botón que abre el modal de login/registro -->
+      <button class="btn-login" onclick="openAuthModal()">
+        <i class="fas fa-user"></i> Acceder
+      </button>
+      <!-- Botón de perfil (aparece cuando el usuario está logueado) -->
+      <div class="user-menu hidden" id="userMenu">
+        <img src="" alt="Avatar" id="userAvatar" class="user-avatar" />
+        <span id="userName"></span>
+        <div class="dropdown-menu">
+          <a href="garage1.html"><i class="fas fa-car"></i> Mi Garaje</a>
+          <a href="perfil.html"><i class="fas fa-cog"></i> Perfil</a>
+          <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Salir</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================
+       SECCIÓN HERO (INICIO)
+       Pantalla completa con animación de fondo racing
+       El canvas de JS dibuja líneas animadas como circuito
+  =================================================== -->
+  <section id="inicio" class="hero">
+    <!-- Canvas para el efecto de circuito animado en el fondo -->
+    <canvas id="heroCanvas"></canvas>
+
+    <!-- Contenido principal del hero -->
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        <span>PLATAFORMA DE PREPARACIÓN AUTOMOVILÍSTICA</span>
+      </div>
+
+      <!-- Título principal con animación de entrada letra a letra -->
+      <h1 class="hero-title">
+        <span class="title-line" data-text="TRANSFORMA">TRANSFORMA</span>
+        <span class="title-line accent" data-text="TU VEHÍCULO">TU VEHÍCULO</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Descubre todas las preparaciones, mejoras y especificaciones técnicas 
+        de tu coche. Desde escapes hasta suspensiones, todo en un solo lugar.
+      </p>
+
+      <!-- Botones de acción -->
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollToSearch()">
+          <span>Buscar mi vehículo</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <button class="btn-secondary" onclick="scrollTo('marcas')">
+          Ver marcas
+        </button>
+      </div>
+
+      <!-- Estadísticas animadas -->
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="150">0</span>
+          <span class="stat-label">Modelos disponibles</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-target="1200">0</span>
+          <span class="stat-label">Preparaciones</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-target="85">0</span>
+          <span class="stat-label">Preparadoras</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flecha animada para indicar que hay que hacer scroll -->
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================
+       SECCIÓN: BUSCADOR DE VEHÍCULO
+       El usuario escribe marca/modelo y aparecen resultados
+       con foto del vehículo y acceso a toda su información
+  =================================================== -->
+  <section id="buscar" class="section-search">
+    <!-- Título de sección con animación al entrar en viewport -->
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// BÚSQUEDA</span>
+      <h2>¿Qué vehículo tienes?</h2>
+      <p>Introduce tu modelo y accede a toda la información técnica, preparaciones y mejoras disponibles.</p>
+    </div>
+
+    <!-- Buscador principal -->
+    <div class="search-container" data-aos="fade-up" data-aos-delay="200">
+      <div class="search-box">
+        <!-- Campo de texto con autocompletado -->
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Ej: Ford Focus ST, BMW M3, Audi RS5..."
+          autocomplete="off"
+        />
+        <button class="search-btn" onclick="searchVehicle()">
+          <i class="fas fa-search"></i>
+          <span>BUSCAR</span>
+        </button>
+        <!-- Resultados de autocompletado -->
+        <div id="searchSuggestions" class="suggestions-box hidden"></div>
+      </div>
+
+      <!-- Filtros multi-tag combinables agrupados por categoría -->
+      <div class="search-filters">
+        <div class="filter-group">
+          <span class="filter-group-label">MOSTRAR</span>
+          <button class="filter-btn active" data-filter="all">Todos</button>
+        </div>
+        <div class="filter-divider"></div>
+        <div class="filter-group">
+          <span class="filter-group-label">CARÁCTER</span>
+          <button class="filter-btn" data-filter="sport">Sport</button>
+          <button class="filter-btn" data-filter="track">Track</button>
+          <button class="filter-btn" data-filter="hot-hatch">Hot Hatch</button>
+          <button class="filter-btn" data-filter="rally">Rally</button>
+        </div>
+        <div class="filter-divider"></div>
+        <div class="filter-group">
+          <span class="filter-group-label">MOTOR</span>
+          <button class="filter-btn" data-filter="turbo">Turbo</button>
+          <button class="filter-btn" data-filter="biturbo">Biturbo</button>
+          <button class="filter-btn" data-filter="atmosférico">Atmosférico</button>
+        </div>
+        <div class="filter-divider"></div>
+        <div class="filter-group">
+          <span class="filter-group-label">TRACCIÓN</span>
+          <button class="filter-btn" data-filter="fwd">FWD</button>
+          <button class="filter-btn" data-filter="rwd">RWD</button>
+          <button class="filter-btn" data-filter="awd">AWD</button>
+        </div>
+        <span id="filterCount" class="filter-count"></span>
+      </div>
+    </div>
+
+    <!-- Resultado de la búsqueda (se rellena con JS) -->
+    <div id="searchResult" class="search-result hidden"></div>
+
+    <!-- Vehículos destacados (siempre visibles como sugerencia) -->
+    <div class="featured-cars" data-aos="fade-up">
+      <h3>Vehículos populares</h3>
+      <div class="cars-grid" id="featuredGrid">
+        <!-- Se genera con JavaScript desde el array VEHICLES en vehicles-data.js -->
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================
+       SECCIÓN: MARCAS
+       Listado de marcas ordenado alfabéticamente
+       Al clicar en una marca se expanden sus modelos
+  =================================================== -->
+  <section id="marcas" class="section-brands">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// MARCAS & MODELOS</span>
+      <h2>Explora por marca</h2>
+      <p>Selecciona tu marca y accede a todos los modelos disponibles, organizados por generación.</p>
+    </div>
+
+    <!-- Grid de logos de marcas -->
+    <div class="brands-grid" id="brandsGrid" data-aos="fade-up">
+      <!-- Se genera con JavaScript desde el array BRANDS en vehicles-data.js -->
+    </div>
+
+    <!-- Panel expandible con modelos de la marca seleccionada -->
+    <div id="brandModels" class="brand-models hidden">
+      <div class="models-header">
+        <h3 id="selectedBrandName"></h3>
+        <button onclick="closeBrandModels()"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="modelsGrid" class="models-grid"></div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================
+       SECCIÓN: SERVICIOS
+       Describe qué ofrece la plataforma (informativo)
+       Animaciones con tarjetas que se voltean al hover
+  =================================================== -->
+  <section id="servicios" class="section-services">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">// SERVICIOS</span>
+      <h2>Todo lo que necesitas saber</h2>
+    </div>
+
+    <div class="services-grid">
+      <!-- Cada tarjeta tiene frente y reverso (efecto flip) -->
+      <div class="service-card" data-aos="flip-left" data-aos-delay="0">
+        <div class="card-front">
+          <i class="fas fa-exhaust-pipe"></i>
+          <i class="fas fa-wind service-icon"></i>
+          <h3>Escapes & Admisión</h3>
+          <p>Sistemas de escape, downpipes, catback, decat y filtros de admisión con precios actualizados.</p>
+        </div>
+        <div class="card-back">
+          <h3>¿Qué incluye?</h3>
+          <ul>
+            <li>Escapes deportivos</li>
+            <li>Catback completos</li>
+            <li>Downpipes y decats</li>
+            <li>Filtros de alto rendimiento</li>
+            <li>Precios y marcas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="flip-left" data-aos-delay="100">
+        <div class="card-front">
+          <i class="fas fa-tachometer-alt service-icon"></i>
+          <h3>Stage Tuning</h3>
+          <p>Mapeados, stages 1/2/3, reprogramaciones y todo sobre el rendimiento del motor.</p>
+        </div>
+        <div class="card-back">
+          <h3>¿Qué incluye?</h3>
+          <ul>
+            <li>Stage 1 / Stage 2 / Stage 3</li>
+            <li>Flash y mapas personalizados</li>
+            <li>Intercoolers y turbos</li>
+            <li>Preparadoras recomendadas</li>
+            <li>Potencias esperadas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="flip-left" data-aos-delay="200">
+        <div class="card-front">
+          <i class="fas fa-layer-group service-icon"></i>
+          <h3>Estética & Aerodinámica</h3>
+          <p>Alerones, spoilers, faldones, lunas oscurecidas y todo lo relacionado con el exterior.</p>
+        </div>
+        <div class="card-back">
+          <h3>¿Qué incluye?</h3>
+          <ul>
+            <li>Alerones y difusores</li>
+            <li>Kits de carrocería</li>
+            <li>Llantas y neumáticos</li>
+            <li>Vinilados y wraps</li>
+            <li>Interior sport</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="flip-left" data-aos-delay="300">
+        <div class="card-front">
+          <i class="fas fa-tools service-icon"></i>
+          <h3>Suspensión & Frenos</h3>
+          <p>Muelles, amortiguadores, coilovers, frenos deportivos y geometría de suspensión.</p>
+        </div>
+        <div class="card-back">
+          <h3>¿Qué incluye?</h3>
+          <ul>
+            <li>Coilovers y muelles</li>
+            <li>Frenos Big Brake Kit</li>
+            <li>Pastillas y discos sport</li>
+            <li>Barras estabilizadoras</li>
+            <li>Geometría de ruedas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="flip-left" data-aos-delay="400">
+        <div class="card-front">
+          <i class="fas fa-oil-can service-icon"></i>
+          <h3>Mantenimiento</h3>
+          <p>Aceites recomendados, intervalos de cambio, problemas conocidos y vida útil del vehículo.</p>
+        </div>
+        <div class="card-back">
+          <h3>¿Qué incluye?</h3>
+          <ul>
+            <li>Aceites y viscosidades</li>
+            <li>Líquidos de frenos</li>
+            <li>Problemas comunes</li>
+            <li>Intervalos de mantenimiento</li>
+            <li>Puntos débiles del modelo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card" data-aos="flip-left" data-aos-delay="500">
+        <div class="card-front">
+          <i class="fas fa-industry service-icon"></i>
+          <h3>Preparadoras</h3>
+          <p>Directorio de preparadoras especializadas para cada marca y modelo con reseñas.</p>
+        </div>
+        <div class="card-back">
+          <h3>¿Qué incluye?</h3>
+          <ul>
+            <li>Preparadoras por marca</li>
+            <li>Especialidades</li>
+            <li>Ubicación y contacto</li>
+            <li>Reseñas de usuarios</li>
+            <li>Trabajos realizados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================
+       SECCIÓN: NOSOTROS
+       Información sobre la plataforma
+  =================================================== -->
+  <section id="nosotros" class="section-about">
+    <div class="about-content" data-aos="fade-right">
+      <span class="section-tag">// SOBRE NOSOTROS</span>
+      <h2>La plataforma que todo aficionado necesita</h2>
+      <p>
+        AutoPrep nació de la pasión por los coches y la necesidad de tener toda 
+        la información de preparación en un solo lugar. Reunimos datos técnicos, 
+        precios reales y experiencias de usuarios reales.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <i class="fas fa-check-circle"></i>
+          <span>Información técnica verificada</span>
+        </div>
+        <div class="about-feature">
+          <i class="fas fa-check-circle"></i>
+          <span>Precios actualizados regularmente</span>
+        </div>
+        <div class="about-feature">
+          <i class="fas fa-check-circle"></i>
+          <span>Comunidad de entusiastas</span>
+        </div>
+        <div class="about-feature">
+          <i class="fas fa-check-circle"></i>
+          <span>Preparadoras de confianza</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual" data-aos="fade-left">
+      <!-- Elemento visual decorativo con datos técnicos animados -->
+      <div class="tech-panel">
+        <div class="panel-line"><span>SISTEMA</span><span class="accent">AutoPrep v2.0</span></div>
+        <div class="panel-line"><span>ESTADO</span><span class="green">ACTIVO</span></div>
+        <div class="panel-line"><span>VEHÍCULOS</span><span class="accent" data-counter="150">0</span></div>
+        <div class="panel-line"><span>PREPARACIONES</span><span class="accent" data-counter="1200">0</span></div>
+        <div class="panel-line"><span>USUARIOS</span><span class="accent" data-counter="3400">0</span></div>
+        <div class="panel-divider"></div>
+        <div class="panel-line"><span>ÚLTIMA ACTUALIZACIÓN</span><span class="dim">HOY</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ===================================================
+       FOOTER
+  =================================================== -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-bracket">[</span>AUTO<span class="logo-accent">PREP</span><span class="logo-bracket">]</span>
+        </div>
+        <p>La plataforma definitiva para la preparación automovilística.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navegación</h4>
+        <a href="#inicio">Inicio</a>
+        <a href="#buscar">Buscar vehículo</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#servicios">Servicios</a>
+      </div>
+      <div class="footer-links">
+        <h4>Cuenta</h4>
+        <a href="#" onclick="openAuthModal()">Iniciar sesión</a>
+        <a href="#" onclick="openAuthModal('register')">Registrarse</a>
+        <a href="garage1.html">Mi Garaje</a>
+      </div>
+      <div class="footer-social">
+        <!--Iconos de redes sociales, aqui podemos enlazar con nuestras redes...-->
+        <h4>Síguenos</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 AutoPrep. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================
+       MODAL DE AUTENTICACIÓN (LOGIN / REGISTRO)
+       Se abre al clicar "Acceder" en el navbar
+       Tiene animación fluida entre login y registro
+  =================================================== -->
+  <div id="authModal" class="modal-overlay hidden" onclick="closeAuthModalOutside(event)">
+    <div class="modal-container auth-modal">
+      
+      <!-- Botón para cerrar el modal -->
+      <button class="modal-close" onclick="closeAuthModal()">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- 
+        Contenedor principal del formulario
+        Tiene dos "paneles" que se deslizan:
+        - Panel izquierdo: Formulario activo (login o register)
+        - Panel derecho: Invitación a cambiar de modo
+      -->
+      <div class="auth-wrapper" id="authWrapper">
+        
+        <!-- PANEL DE FORMULARIO (izquierda por defecto) -->
+        <div class="auth-form-panel" id="authFormPanel">
+          
+          <!-- ---- FORMULARIO DE LOGIN ---- -->
+          <div class="auth-form" id="loginForm">
+            <div class="auth-logo">
+              <span class="logo-bracket">[</span>AUTO<span class="logo-accent">PREP</span><span class="logo-bracket">]</span>
+            </div>
+            <h2>Bienvenido de nuevo</h2>
+            <p class="auth-subtitle">Accede a tu garaje y tus vehículos guardados</p>
+
+            <!-- Botones de login social -->
+            <div class="social-auth">
+              <button class="social-btn google" onclick="loginWithGoogle()">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20" />
+                <span>Continuar con Google</span>
+              </button>
+              <button class="social-btn github" onclick="loginWithGithub()">
+                <i class="fab fa-github"></i>
+                <span>Continuar con GitHub</span>
+              </button>
+            </div>
+
+            <!-- Separador -->
+            <div class="auth-divider"><span>o con email</span></div>
+
+            <!-- Campos del formulario -->
+            <!-- En producción real esto iría a PHP: auth/login.php -->
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <div class="input-wrapper">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="loginEmail" placeholder="tu@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Contraseña</label>
+              <div class="input-wrapper">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="••••••••" />
+                <!-- Ojo para ver/ocultar contraseña -->
+                <button class="toggle-pass" onclick="togglePassword('loginPassword', this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" />
+                <span>Recuérdame</span>
+              </label>
+              <a href="#" class="forgot-link">¿Olvidaste la contraseña?</a>
+            </div>
+
+            <button class="btn-auth" onclick="handleLogin()">
+              <span>Entrar</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <!-- Mensaje de error (oculto por defecto) -->
+            <div class="auth-error hidden" id="loginError"></div>
+          </div>
+
+          <!-- ---- FORMULARIO DE REGISTRO ---- -->
+          <div class="auth-form hidden" id="registerForm">
+            <div class="auth-logo">
+              <span class="logo-bracket">[</span>AUTO<span class="logo-accent">PREP</span><span class="logo-bracket">]</span>
+            </div>
+            <h2>Crea tu cuenta</h2>
+            <p class="auth-subtitle">Guarda tus vehículos y accede a contenido exclusivo</p>
+
+            <!-- Botones de registro social -->
+            <div class="social-auth">
+              <button class="social-btn google" onclick="loginWithGoogle()">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20" />
+                <span>Registrarse con Google</span>
+              </button>
+              <button class="social-btn github" onclick="loginWithGithub()">
+                <i class="fab fa-github"></i>
+                <span>Registrarse con GitHub</span>
+              </button>
+            </div>
+
+            <div class="auth-divider"><span>o con email</span></div>
+
+            <div class="form-group">
+              <label for="regName">Nombre de usuario</label>
+              <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input type="text" id="regName" placeholder="Tu nombre" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <div class="input-wrapper">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="regEmail" placeholder="tu@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Contraseña</label>
+              <div class="input-wrapper">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="regPassword" placeholder="Mínimo 8 caracteres" />
+                <button class="toggle-pass" onclick="togglePassword('regPassword', this)">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn-auth" onclick="handleRegister()">
+              <span>Crear cuenta</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="auth-error hidden" id="registerError"></div>
+          </div>
+        </div>
+
+        <!-- PANEL DE INVITACIÓN (derecha) -->
+        <!-- Este panel cambia según si estás en login o en registro -->
+        <div class="auth-side-panel" id="authSidePanel">
+          <!-- Contenido cuando estás en LOGIN (invita a registrarse) -->
+          <div class="side-content" id="sideForLogin">
+            <div class="side-decoration">
+              <!-- Círculos decorativos animados -->
+              <div class="deco-circle c1"></div>
+              <div class="deco-circle c2"></div>
+              <div class="deco-circle c3"></div>
+            </div>
+            <h3>¿Primera vez aquí?</h3>
+            <p>Regístrate y guarda tus vehículos, descubre preparaciones y conecta con otros entusiastas.</p>
+            <button class="btn-switch" onclick="switchToRegister()">
+              Crear cuenta gratis
+            </button>
+          </div>
+          <!-- Contenido cuando estás en REGISTRO (invita a hacer login) -->
+          <div class="side-content hidden" id="sideForRegister">
+            <div class="side-decoration">
+              <div class="deco-circle c1"></div>
+              <div class="deco-circle c2"></div>
+              <div class="deco-circle c3"></div>
+            </div>
+            <h3>¿Ya tienes cuenta?</h3>
+            <p>Entra con tu cuenta y vuelve a tu garaje con todos tus vehículos guardados.</p>
+            <button class="btn-switch" onclick="switchToLogin()">
+              Iniciar sesión
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL DE VEHÍCULO
+       Se abre al seleccionar un coche del buscador o del grid
+       Muestra toda la información del vehículo
+  =================================================== -->
+  <div id="vehicleModal" class="modal-overlay hidden" onclick="closeVehicleModalOutside(event)">
+    <div class="modal-container vehicle-modal" id="vehicleModalContent">
+      <!-- El contenido se genera dinámicamente con JavaScript -->
+      <!-- Ver función openVehicleModal() en main.js -->
+    </div>
+  </div>
+
+  <!-- ===================================================
+       TOAST NOTIFICATIONS
+       Pequeñas notificaciones que aparecen en la esquina
+  =================================================== -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ===================================================
+       SCRIPTS JAVASCRIPT
+       El orden importa:
+       1. vehicles-data.js: base de datos de vehículos (la editas tú)
+       2. auth.js: lógica de login/registro
+       3. main.js: lógica principal de la web
+  =================================================== -->
+  <script src="js/vehicles-data-fixed1.js"></script>
+  <script src="js/auth1.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
